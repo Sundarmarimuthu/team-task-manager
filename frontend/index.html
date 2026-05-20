@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascend // Team Task Manager</title>
+    
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Ascend is a premium, high-fidelity team task management application built for high-performance engineering and product design teams. Streamline workflows, track kanban boards, and manage role-based projects.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Premium Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Notification Toast System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="app">
+        
+        <!-- ==================== AUTHENTICATION SECTION ==================== -->
+        <section id="auth-section" class="auth-section">
+            <div class="auth-background-glow"></div>
+            
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="brand-logo">
+                        <i data-lucide="orbit" class="logo-icon"></i>
+                        <span>ASCEND</span>
+                    </div>
+                    <h1>Unleash Team Productivity</h1>
+                    <p>Collaborative project tracking with role-based access control.</p>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-card" class="auth-card glass-panel">
+                    <h2>Welcome Back</h2>
+                    <p class="auth-subtitle">Login to access your projects and dashboards</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username"><i data-lucide="user"></i> Username or Email</label>
+                            <input type="text" id="login-username" placeholder="name@company.com" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password"><i data-lucide="lock"></i> Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Sign In</span> <i data-lucide="arrow-right"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        Don't have an account? <a href="#" id="show-signup">Create account</a>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-card" class="auth-card glass-panel hidden">
+                    <h2>Join Ascend</h2>
+                    <p class="auth-subtitle">Register a new profile to start creating projects</p>
+                    
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label for="signup-username"><i data-lucide="user"></i> Username</label>
+                            <input type="text" id="signup-username" placeholder="alex_dev" required autocomplete="username">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email"><i data-lucide="mail"></i> Email Address</label>
+                            <input type="email" id="signup-email" placeholder="alex@company.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password"><i data-lucide="lock"></i> Password</label>
+                            <input type="password" id="signup-password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Create Account</span> <i data-lucide="sparkles"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        Already registered? <a href="#" id="show-login">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DASHBOARD APPLICATION SECTION ==================== -->
+        <section id="dashboard-section" class="dashboard-section hidden">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-brand">
+                    <div class="brand-logo">
+                        <i data-lucide="orbit" class="logo-icon-active"></i>
+                        <span>ASCEND</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-menu">
+                    <div class="menu-section">
+                        <div class="menu-header">Projects</div>
+                        <ul id="project-list" class="project-list">
+                            <!-- Dynamically Loaded Projects -->
+                        </ul>
+                        <button id="btn-create-project-trigger" class="btn btn-secondary btn-sm btn-block">
+                            <i data-lucide="plus"></i> <span>Create Project</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar Profile Footer -->
+                <div class="sidebar-footer">
+                    <div class="user-profile-widget">
+                        <div class="user-avatar" id="user-avatar-lbl">US</div>
+                        <div class="user-info">
+                            <span class="user-name" id="user-name-lbl">User Name</span>
+                            <span class="user-email" id="user-email-lbl">user@mail.com</span>
+                        </div>
+                    </div>
+                    <button id="btn-logout" class="btn-icon" title="Logout">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Work Area -->
+            <main class="main-content">
+                
+                <!-- Zero State - No Active Project -->
+                <div id="project-zero-state" class="zero-state-container">
+                    <div class="zero-state-card glass-panel animate-fade-in">
+                        <i data-lucide="folder-kanban" class="zero-icon"></i>
+                        <h2>Your Workspaces Await</h2>
+                        <p>Select an existing project from the sidebar, or create a brand new workspace to assign tasks and track team velocities.</p>
+                        <button id="btn-create-project-zero" class="btn btn-primary">
+                            <i data-lucide="plus"></i> <span>Create a New Project</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Project Interface -->
+                <div id="project-active-container" class="project-active-container hidden">
+                    
+                    <!-- App Navigation Bar -->
+                    <header class="app-header glass-panel">
+                        <div class="header-project-details">
+                            <div class="project-indicator-icon">
+                                <i data-lucide="layers"></i>
+                            </div>
+                            <div>
+                                <h1 id="active-project-title">Project Name</h1>
+                                <p id="active-project-desc">Project description goes here...</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab Selection -->
+                        <nav class="app-nav">
+                            <button class="nav-tab active" data-tab="dashboard">
+                                <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                            </button>
+                            <button class="nav-tab" data-tab="kanban">
+                                <i data-lucide="trello"></i> <span>Kanban Board</span>
+                            </button>
+                            <button class="nav-tab" data-tab="team">
+                                <i data-lucide="users"></i> <span>Team Members</span>
+                            </button>
+                        </nav>
+
+                        <!-- Action Controls -->
+                        <div class="header-actions">
+                            <span id="role-badge" class="role-badge badge-admin">Admin Role</span>
+                            <button id="btn-create-task-trigger" class="btn btn-primary">
+                                <i data-lucide="plus"></i> <span>New Task</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- TAB CONTENTS -->
+                    <div class="tab-content-area">
+                        
+                        <!-- 1. DASHBOARD VIEW -->
+                        <div id="tab-dashboard" class="tab-pane active">
+                            <!-- Metrics Cards Grid -->
+                            <div class="metrics-grid">
+                                <div class="metric-card glass-panel border-glow-blue">
+                                    <div class="metric-header">
+                                        <span>Total Tasks</span>
+                                        <i data-lucide="list-todo" class="metric-icon-blue"></i>
+                                    </div>
+                                    <h3 id="stat-total" class="metric-value">0</h3>
+                                </div>
+                                <div class="metric-card glass-panel border-glow-amber">
+                                    <div class="metric-header">
+                                        <span>In Progress</span>
+                                        <i data-lucide="clock" class="metric-icon-amber"></i>
+                                    </div>
+                                    <h3 id="stat-progress" class="metric-value">0</h3>
+                                </div>
+                                <div class="metric-card glass-panel border-glow-green">
+                                    <div class="metric-header">
+                                        <span>Completed</span>
+                                        <i data-lucide="check-circle-2" class="metric-icon-green"></i>
+                                    </div>
+                                    <h3 id="stat-completed" class="metric-value">0</h3>
+                                </div>
+                                <div class="metric-card glass-panel border-glow-red">
+                                    <div class="metric-header">
+                                        <span>Overdue Tasks</span>
+                                        <i data-lucide="alert-octagon" class="metric-icon-red"></i>
+                                    </div>
+                                    <h3 id="stat-overdue" class="metric-value">0</h3>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Dashboard Layout -->
+                            <div class="dashboard-details-grid">
+                                <!-- Status Breakdown widget -->
+                                <div class="dashboard-widget glass-panel">
+                                    <h3>Project Completion Ratio</h3>
+                                    <div class="chart-box">
+                                        <div class="donut-chart-container">
+                                            <!-- SVG Circular Progress Indicator -->
+                                            <svg width="200" height="200" viewBox="0 0 200 200" class="donut-svg">
+                                                <circle class="donut-track" cx="100" cy="100" r="80" stroke-width="12" fill="transparent"/>
+                                                <circle id="donut-progress" class="donut-fill" cx="100" cy="100" r="80" stroke-width="12" fill="transparent" stroke-dasharray="502" stroke-dashoffset="502"/>
+                                            </svg>
+                                            <div class="donut-center-text">
+                                                <span id="chart-percentage-text">0%</span>
+                                                <span class="donut-center-sub">Complete</span>
+                                            </div>
+                                        </div>
+                                        <div class="chart-legend">
+                                            <div class="legend-item"><span class="legend-dot dot-todo"></span> <span id="legend-todo-count">Todo: 0</span></div>
+                                            <div class="legend-item"><span class="legend-dot dot-progress"></span> <span id="legend-progress-count">In Progress: 0</span></div>
+                                            <div class="legend-item"><span class="legend-dot dot-completed"></span> <span id="legend-completed-count">Completed: 0</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Recent/Urgent Tasks widget -->
+                                <div class="dashboard-widget glass-panel">
+                                    <div class="widget-header">
+                                        <h3>Attention Required</h3>
+                                        <span class="subtext">Tasks requiring immediate work</span>
+                                    </div>
+                                    <div class="urgent-task-list" id="urgent-tasks-container">
+                                        <!-- Loaded Dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. KANBAN BOARD VIEW -->
+                        <div id="tab-kanban" class="tab-pane">
+                            <div class="kanban-board">
+                                <!-- Column: Todo -->
+                                <div class="kanban-column glass-panel border-glow-blue" data-status="Todo">
+                                    <div class="column-header">
+                                        <div class="column-title">
+                                            <span class="column-dot dot-todo"></span>
+                                            <h4>To Do</h4>
+                                            <span class="task-count-badge badge-blue" id="count-todo">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="kanban-task-list" id="list-todo-cards">
+                                        <!-- Loaded dynamically -->
+                                    </div>
+                                </div>
+
+                                <!-- Column: In Progress -->
+                                <div class="kanban-column glass-panel border-glow-amber" data-status="In Progress">
+                                    <div class="column-header">
+                                        <div class="column-title">
+                                            <span class="column-dot dot-progress"></span>
+                                            <h4>In Progress</h4>
+                                            <span class="task-count-badge badge-amber" id="count-progress">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="kanban-task-list" id="list-progress-cards">
+                                        <!-- Loaded dynamically -->
+                                    </div>
+                                </div>
+
+                                <!-- Column: Done -->
+                                <div class="kanban-column glass-panel border-glow-green" data-status="Done">
+                                    <div class="column-header">
+                                        <div class="column-title">
+                                            <span class="column-dot dot-completed"></span>
+                                            <h4>Completed</h4>
+                                            <span class="task-count-badge badge-green" id="count-completed">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="kanban-task-list" id="list-done-cards">
+                                        <!-- Loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. TEAM MEMBERS VIEW -->
+                        <div id="tab-team" class="tab-pane">
+                            <div class="team-panel glass-panel">
+                                <div class="team-header">
+                                    <div>
+                                        <h3>Project Team Workspace</h3>
+                                        <p class="subtext">Configure roles and assignable experts for tasks.</p>
+                                    </div>
+                                    <button id="btn-invite-member-trigger" class="btn btn-secondary">
+                                        <i data-lucide="user-plus"></i> Add Team Member
+                                    </button>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="team-table">
+                                        <thead>
+                                            <tr>
+                                                <th>User</th>
+                                                <th>Email</th>
+                                                <th>Workspace Role</th>
+                                                <th>Date Joined</th>
+                                                <th class="text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="team-members-list">
+                                            <!-- Loaded dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- 1. CREATE PROJECT MODAL -->
+    <div id="modal-create-project" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2>Create New Workspace</h2>
+                <button class="btn-close-modal btn-icon"><i data-lucide="x"></i></button>
+            </div>
+            <form id="create-project-form">
+                <div class="form-group">
+                    <label for="project-name">Project Title</label>
+                    <input type="text" id="project-name" placeholder="E.g., Phoenix Launch" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-desc">Description</label>
+                    <textarea id="project-desc" rows="3" placeholder="Define the primary goals and context for this team project..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline btn-close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. CREATE TASK MODAL -->
+    <div id="modal-create-task" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2>Create Project Task</h2>
+                <button class="btn-close-modal btn-icon"><i data-lucide="x"></i></button>
+            </div>
+            <form id="create-task-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" placeholder="E.g., Implement OAuth Middleware" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Detailed Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Provide user stories, acceptance criteria, or resources..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="task-status">Initial Status</label>
+                        <select id="task-status">
+                            <option value="Todo" selected>To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Done">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="task-assignee">Assignee</label>
+                        <select id="task-assignee">
+                            <option value="">Unassigned</option>
+                            <!-- Dynamically loaded members -->
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="task-due">Due Date</label>
+                        <input type="date" id="task-due">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline btn-close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. EDIT TASK MODAL (RBAC Enforced) -->
+    <div id="modal-edit-task" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2>Modify Task</h2>
+                <button class="btn-close-modal btn-icon"><i data-lucide="x"></i></button>
+            </div>
+            <form id="edit-task-form">
+                <!-- Task ID hidden container -->
+                <input type="hidden" id="edit-task-id">
+                
+                <div class="form-group admin-only-field">
+                    <label for="edit-task-title">Task Title</label>
+                    <input type="text" id="edit-task-title" required>
+                </div>
+                <div class="form-group admin-only-field">
+                    <label for="edit-task-desc">Detailed Description</label>
+                    <textarea id="edit-task-desc" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group col-6 admin-only-field">
+                        <label for="edit-task-priority">Priority</label>
+                        <select id="edit-task-priority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="edit-task-status">Status</label>
+                        <select id="edit-task-status">
+                            <option value="Todo">To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Done">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-6 admin-only-field">
+                        <label for="edit-task-assignee">Assignee</label>
+                        <select id="edit-task-assignee">
+                            <option value="">Unassigned</option>
+                            <!-- Dynamically loaded members -->
+                        </select>
+                    </div>
+                    <div class="form-group col-6 admin-only-field">
+                        <label for="edit-task-due">Due Date</label>
+                        <input type="date" id="edit-task-due">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline btn-close-modal">Cancel</button>
+                    <button type="button" id="btn-delete-task" class="btn btn-danger admin-only-field">Delete Task</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. INVITE TEAM MEMBER MODAL -->
+    <div id="modal-invite-member" class="modal-backdrop hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2>Invite Workspace Member</h2>
+                <button class="btn-close-modal btn-icon"><i data-lucide="x"></i></button>
+            </div>
+            <form id="invite-member-form">
+                <div class="form-group">
+                    <label for="invite-email">User Email Address</label>
+                    <input type="email" id="invite-email" placeholder="collaborator@company.com" required>
+                    <small class="form-help">Enter the email of a registered Ascend user.</small>
+                </div>
+                <div class="form-group">
+                    <label for="invite-role">Workspace Role Permission</label>
+                    <select id="invite-role">
+                        <option value="Member" selected>Member (Can edit assigned task status only)</option>
+                        <option value="Admin">Admin (Full access: edit/delete projects and tasks)</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline btn-close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Core SPA logic imports -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
